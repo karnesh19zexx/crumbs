@@ -2,6 +2,7 @@ import { eq } from 'drizzle-orm';
 import { getDb, newId } from '@/db';
 import { users } from '@/db/schema';
 import { conflict, unauthorized, badRequest } from './errors';
+import { decideGoogleAccount, type GoogleProfile } from './google-oauth';
 import { hashPassword, verifyPassword, type SessionUser } from './session';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -23,7 +24,14 @@ export async function signUp(input: { name: string; email: string; password: str
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
   if (existing) throw conflict('An account with this email already exists. Sign in instead.');
 
-  const user = { id: newId(), name, email, passwordHash: hashPassword(input.password), createdAt: new Date() };
+  const user = {
+    id: newId(),
+    name,
+    email,
+    passwordHash: hashPassword(input.password),
+    googleSub: null,
+    createdAt: new Date(),
+  };
   try {
     await db.insert(users).values(user);
   } catch (error) {
@@ -37,8 +45,57 @@ export async function signIn(input: { email: string; password: string }): Promis
   const email = input.email.trim().toLowerCase();
   const db = await getDb();
   const [row] = await db.select().from(users).where(eq(users.email, email)).limit(1);
-  if (!row || !verifyPassword(input.password, row.passwordHash)) {
+  if (row && !row.passwordHash) {
+    throw unauthorized('This account uses Google sign-in. Choose “Continue with Google”.');
+  }
+  if (!row || !verifyPassword(input.password, row.passwordHash!)) {
     throw unauthorized('That email and password do not match.');
   }
   return { id: row.id, name: row.name, email: row.email };
+}
+
+export type GoogleSignInResult =
+  | { ok: true; user: SessionUser }
+  | { ok: false; reason: 'existing_password_account' | 'email_in_use' };
+
+/**
+ * Signs in with a Google profile. Users are matched by Google's `sub` only.
+ * A Google login is never linked to an existing password account with the same email.
+ */
+export async function signInWithGoogle(profile: GoogleProfile): Promise<GoogleSignInResult> {
+  const db = await getDb();
+  const [bySub] = await db.select().from(users).where(eq(users.googleSub, profile.sub)).limit(1);
+  const [byEmail] = await db.select().from(users).where(eq(users.email, profile.email)).limit(1);
+
+  const decision = decideGoogleAccount({
+    bySub: bySub ? { id: bySub.id, email: bySub.email, name: bySub.name, googleSub: bySub.googleSub } : null,
+    byEmail: byEmail ? { id: byEmail.id, email: byEmail.email, name: byEmail.name, googleSub: byEmail.googleSub } : null,
+  });
+
+  if (decision.type === 'signin' && bySub) {
+    return { ok: true, user: { id: bySub.id, name: bySub.name, email: bySub.email } };
+  }
+  if (decision.type === 'existing_password_account') return { ok: false, reason: 'existing_password_account' };
+  if (decision.type === 'email_in_use') return { ok: false, reason: 'email_in_use' };
+
+  const user = {
+    id: newId(),
+    name: profile.name,
+    email: profile.email,
+    passwordHash: null,
+    googleSub: profile.sub,
+    createdAt: new Date(),
+  };
+  try {
+    await db.insert(users).values(user);
+  } catch (error) {
+    if (isUniqueError(error)) {
+      // A parallel login or signup created the row first. Only sign in if the Google `sub` matches.
+      const [again] = await db.select().from(users).where(eq(users.googleSub, profile.sub)).limit(1);
+      if (again) return { ok: true, user: { id: again.id, name: again.name, email: again.email } };
+      return { ok: false, reason: 'email_in_use' };
+    }
+    throw error;
+  }
+  return { ok: true, user: { id: user.id, name: user.name, email: user.email } };
 }

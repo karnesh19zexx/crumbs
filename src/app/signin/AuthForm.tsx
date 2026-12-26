@@ -6,13 +6,13 @@ import { useState } from 'react';
 import { Icon } from '@/components/icons';
 import { apiRequest } from '@/lib/api';
 
-export function AuthForm({ initialMode }: { initialMode: 'signin' | 'signup' }) {
+export function AuthForm({ initialMode, initialError = null }: { initialMode: 'signin' | 'signup'; initialError?: string | null }) {
   const router = useRouter();
   const [mode, setMode] = useState<'signin' | 'signup'>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -80,7 +80,20 @@ export function AuthForm({ initialMode }: { initialMode: 'signin' | 'signup' }) 
         </p>
       </div>
 
-      <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+      <div className="mt-6 space-y-4">
+        <a href="/api/auth/google/start" className="btn w-full gap-2.5 border border-line bg-white py-3 font-semibold text-ink hover:bg-paper">
+          <GoogleMark />
+          Continue with Google
+        </a>
+        <p className="text-center text-xs text-muted">With Google you do not need a password.</p>
+        <div className="flex items-center gap-3 text-xs font-medium text-muted">
+          <span className="h-px flex-1 bg-line" />
+          or use email
+          <span className="h-px flex-1 bg-line" />
+        </div>
+      </div>
+
+      <form onSubmit={submit} className="mt-4 space-y-4" noValidate>
         {mode === 'signup' ? (
           <div>
             <label htmlFor="auth-name" className="label">
@@ -163,10 +176,24 @@ export function AuthForm({ initialMode }: { initialMode: 'signin' | 'signup' }) 
         Passwords are stored as salted hashes.
       </p>
       <p className="mt-2 text-center text-xs text-muted">
+        Google sign-in only uses your name, email and Google account ID.
+      </p>
+      <p className="mt-2 text-center text-xs text-muted">
         <Link href="/" className="hover:text-ink">
           ← Back to home
         </Link>
       </p>
     </div>
+  );
+}
+
+function GoogleMark() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z" />
+      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.2v3.1A12 12 0 0 0 12 24z" />
+      <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.2a12 12 0 0 0 0 10.8l4.1-3.1z" />
+      <path fill="#EA4335" d="M12 4.7c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.6 11.6 0 0 0 12 0 12 12 0 0 0 1.2 6.6l4.1 3.1c.9-2.9 3.6-5 6.7-5z" />
+    </svg>
   );
 }

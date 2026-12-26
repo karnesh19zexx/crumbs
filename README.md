@@ -9,6 +9,7 @@ Crumbs is an expense splitter for hostel rooms, trips and flatmates. The organis
 - Next.js (App Router) + TypeScript + Tailwind CSS
 - Supabase Postgres with Drizzle ORM (`postgres` driver, `prepare: false` for the transaction pooler)
 - Cookie sessions signed with HMAC (scrypt password hashes)
+- Google sign-in with OAuth 2.0, state and PKCE (`arctic`), using the same session cookie
 - Rate limits stored in Postgres (`rate_limits`)
 - Zod validation, `qrcode` for UPI QR codes, Vitest + fast-check for domain tests
 - Vercel Hobby hosting (Mumbai region `bom1`), GitHub Actions for CI and daily backups
@@ -21,11 +22,14 @@ Crumbs is an expense splitter for hostel rooms, trips and flatmates. The organis
 - Simplify: the largest debtor pays the largest creditor, at most n − 1 payments.
 - Payments are `pending`, `confirmed` or `rejected`. Only confirmed payments change balances.
 - Members with history are deactivated, never deleted.
+- Users are `users` rows with an optional password hash and an optional unique Google `google_sub`.
 
 ## Security
 
 - Invite token = `HMAC(INVITE_SECRET, group_id + link_version)`. Resetting the link bumps `link_version`, so old links stop working.
-- Session cookie = `HMAC(SESSION_SECRET, user_id + expiry)`. HTTP-only, `SameSite=Lax`, `Secure` in production.
+- Session cookie = `HMAC(SESSION_SECRET, user_id + expiry)`. HTTP-only, `SameSite=Lax`, `Secure` in production. Password login and Google login use the same cookie.
+- Google login uses state and PKCE (S256). It requests only `openid email profile`, and finds users by Google's `sub`.
+- A Google login is never linked to an existing password account with the same email, because those emails are not verified. The user sees a clear message instead. Password accounts still work as before; Google accounts have no password.
 - Permission checks run in the services before every write (`src/server/`).
 - Guest, auth and reset-link routes are rate limited in Postgres.
 - Row level security is enabled on every table with **no policies**, so Supabase's public API (`anon` / `authenticated`) can read nothing. The app connects as the table owner through the pooler and still checks permissions in code.
@@ -39,7 +43,9 @@ Crumbs is an expense splitter for hostel rooms, trips and flatmates. The organis
 | `MIGRATION_URL` | Migrations, backups | Supabase **session pooler** string, port `5432` |
 | `SESSION_SECRET` | Session cookies | 32+ random bytes (`openssl rand -base64 32`) |
 | `INVITE_SECRET` | Invite links | 32+ random bytes, different from `SESSION_SECRET` |
-| `APP_URL` | Share links, metadata | Your deployed URL, e.g. `https://crumbs.vercel.app` |
+| `APP_URL` | Share links, metadata, Google callback | Your deployed URL, e.g. `https://crumbs.vercel.app` |
+| `GOOGLE_CLIENT_ID` | Google sign-in | OAuth 2.0 Web client ID from Google Cloud Console |
+| `GOOGLE_CLIENT_SECRET` | Google sign-in | OAuth 2.0 Web client secret |
 
 ## Manual steps (do these once)
 
@@ -78,7 +84,11 @@ Crumbs is an expense splitter for hostel rooms, trips and flatmates. The organis
    psql "$MIGRATION_URL" -f crumbs.sql
    ```
    Restore into a fresh or local Postgres first to test it.
-10. **Check on real phones.** Sign up, create a group, add an expense, open the link on a phone, pay by UPI, confirm the payment.
+10. **Set up Google sign-in (optional).** In Google Cloud Console → APIs & Services → Credentials, create an OAuth client ID of type **Web application**. Add authorised redirect URIs:
+    - `https://<your-vercel-domain>/api/auth/google/callback`
+    - `http://localhost:3000/api/auth/google/callback` (for local dev)
+    Put the client ID and secret in `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (locally in `.env.local`, on Vercel in the project env vars), then redeploy.
+11. **Check on real phones.** Sign up, create a group, add an expense, open the link on a phone, pay by UPI, confirm the payment.
 
 There is no password reset yet. A paused Supabase project (after about a week idle on the free plan) makes the app stop working until you resume it from the dashboard.
 

@@ -21,7 +21,10 @@ export const users = pgTable('users', {
   id: text('id').primaryKey(),
   email: text('email').notNull().unique(),
   name: text('name').notNull(),
-  passwordHash: text('password_hash').notNull(),
+  /** Null for Google-only accounts. */
+  passwordHash: text('password_hash'),
+  /** Google's stable account id (`sub`). Null for password-only accounts. */
+  googleSub: text('google_sub').unique(),
   createdAt: ts('created_at').notNull(),
 });
 

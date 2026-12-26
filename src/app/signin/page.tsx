@@ -7,15 +7,26 @@ import { AuthForm } from './AuthForm';
 
 export const metadata: Metadata = { title: 'Sign in' };
 
+const OAUTH_ERRORS: Record<string, string> = {
+  google_exists:
+    'An account with this email already exists. Sign in with your email and password. We do not link Google sign-in to a password account automatically.',
+  google_in_use: 'This email is already linked to a different Google account. Use the Google account you signed up with.',
+  google_cancelled: 'Google sign-in was cancelled.',
+  google_state: 'Google sign-in expired. Please try again.',
+  google_failed: 'Google sign-in did not work. Please try again.',
+  google_unavailable: 'Google sign-in is not set up yet.',
+};
+
 export default async function SignInPage({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: string }>;
+  searchParams: Promise<{ mode?: string; error?: string }>;
 }) {
   const user = await getCurrentUser();
   if (user) redirect('/dashboard');
-  const { mode } = await searchParams;
+  const { mode, error } = await searchParams;
   const initialMode = mode === 'signup' ? 'signup' : 'signin';
+  const initialError = error ? (OAUTH_ERRORS[error] ?? null) : null;
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
@@ -56,7 +67,7 @@ export default async function SignInPage({
           <LogoMark size={34} />
           <span className="font-display text-2xl leading-none">Crumbs</span>
         </Link>
-        <AuthForm initialMode={initialMode} />
+        <AuthForm initialMode={initialMode} initialError={initialError} />
       </main>
     </div>
   );
