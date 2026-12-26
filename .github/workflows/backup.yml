@@ -1,0 +1,53 @@
+name: Daily database backup
+
+# Dumps the public schema from Supabase, encrypts it with AES-256 and keeps it as an artifact.
+# Secrets needed:
+#   MIGRATION_URL       - Supabase session pooler connection string (port 5432)
+#   BACKUP_PASSPHRASE   - long random passphrase (openssl rand -base64 32)
+
+on:
+  schedule:
+    # 02:00 IST every day (20:30 UTC the day before).
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump the database
+        env:
+          MIGRATION_URL: ${{ secrets.MIGRATION_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "$MIGRATION_URL" ]; then
+            echo "::error::MIGRATION_URL secret is not set."
+            exit 1
+          fi
+          mkdir -p backup
+          docker run --rm -e MIGRATION_URL postgres:17 \
+            sh -c 'pg_dump "$MIGRATION_URL" --no-owner --no-privileges --schema=public --format=plain' \
+            > backup/crumbs.sql
+          test -s backup/crumbs.sql
+
+      - name: Encrypt the dump
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::BACKUP_PASSPHRASE secret is not set."
+            exit 1
+          fi
+          openssl enc -aes-256-cbc -pbkdf2 -salt \
+            -in backup/crumbs.sql \
+            -out "backup/crumbs-$(date -u +%Y-%m-%d).sql.enc" \
+            -pass env:BACKUP_PASSPHRASE
+          rm -f backup/crumbs.sql
+
+      - name: Upload the encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: crumbs-backup-${{ github.run_id }}
+          path: backup/*.sql.enc
+          retention-days: 30
