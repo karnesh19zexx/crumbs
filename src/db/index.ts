@@ -25,7 +25,9 @@ export async function getDb(): Promise<Db> {
   if (existing) {
     void existing.sql.end({ timeout: 1 }).catch(() => {});
   }
-  const sql = postgres(url, { prepare: false, max: 1 });
+  // `max: 1` deadlocks when the dashboard runs queries in parallel (Promise.all),
+  // so keep a small pool. The Supabase pooler multiplexes these connections.
+  const sql = postgres(url, { prepare: false, max: 5, idle_timeout: 20, connect_timeout: 10 });
   const db = drizzle(sql, { schema });
   holder.__crumbsDb = { sql, db, url };
   return db;
