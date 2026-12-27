@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import QRCode from 'qrcode';
 import { Icon, LogoMark } from '@/components/icons';
+import { SoundToggle } from '@/components/SoundToggle';
 import { buildUpiUri } from '@/domain/upi';
 import { getCurrentUser } from '@/server/session';
 
@@ -91,6 +92,7 @@ export default async function HomePage() {
             <a href="#privacy" className="transition hover:text-ink">Before you share</a>
           </nav>
           <div className="flex items-center gap-2">
+            <SoundToggle />
             {user ? (
               <Link href="/dashboard" className="btn btn-primary btn-sm sm:px-5 sm:py-2.5 sm:text-sm">
                 Open dashboard

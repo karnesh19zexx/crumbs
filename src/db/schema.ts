@@ -37,6 +37,8 @@ export const groups = pgTable(
       .references(() => users.id),
     name: text('name').notNull(),
     linkVersion: integer('link_version').notNull().default(1),
+    /** Set when the organiser deletes the group. Deleted groups are hidden everywhere. */
+    deletedAt: ts('deleted_at'),
     createdAt: ts('created_at').notNull(),
   },
   (t) => [index('groups_owner').on(t.ownerId)],
@@ -56,6 +58,33 @@ export const members = pgTable(
     createdAt: ts('created_at').notNull(),
   },
   (t) => [index('members_group').on(t.groupId)],
+);
+
+/** Guests ask to leave a group; the organiser approves or rejects. */
+export const leaveRequests = pgTable(
+  'leave_requests',
+  {
+    id: text('id').primaryKey(),
+    groupId: text('group_id')
+      .notNull()
+      .references(() => groups.id),
+    memberId: text('member_id')
+      .notNull()
+      .references(() => members.id),
+    status: text('status', { enum: ['pending', 'approved', 'rejected'] })
+      .notNull()
+      .default('pending'),
+    createdAt: ts('created_at').notNull(),
+    reviewedAt: ts('reviewed_at'),
+  },
+  (t) => [
+    index('leave_requests_group').on(t.groupId),
+    index('leave_requests_member').on(t.memberId),
+    uniqueIndex('leave_requests_pending_member')
+      .on(t.memberId)
+      .where(sql`${t.status} = 'pending'`),
+    check('leave_requests_status_valid', sql`${t.status} in ('pending', 'approved', 'rejected')`),
+  ],
 );
 
 export const expenses = pgTable(

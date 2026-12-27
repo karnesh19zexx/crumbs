@@ -5,11 +5,14 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatInr } from '@/domain/money';
 import { apiRequest, formatDateTime, newIdempotencyKey, timeAgo } from '@/lib/api';
+import { playSound } from '@/lib/sound';
 import type { GroupView, MemberView, SettlementView, TransferView } from '@/lib/types';
 import { Avatar } from '../Avatar';
 import { Crumbo } from '../Crumbo';
 import { BalancesCard } from '../group/BalancesCard';
 import { Icon, LogoMark } from '../icons';
+import { Modal } from '../Modal';
+import { SoundToggle } from '../SoundToggle';
 import { UpiPayDialog } from '../UpiPayDialog';
 
 const STATUS_LABEL: Record<SettlementView['status'], string> = {
@@ -28,6 +31,9 @@ export function GuestView({ view }: { view: GroupView }) {
   const [memberId, setMemberId] = useState<string | null>(null);
   const [payTarget, setPayTarget] = useState<TransferView | null>(null);
   const [payError, setPayError] = useState<string | null>(null);
+  const [leaveOpen, setLeaveOpen] = useState(false);
+  const [leaveBusy, setLeaveBusy] = useState(false);
+  const [leaveError, setLeaveError] = useState<string | null>(null);
   const payKeyRef = useRef('');
   const key = storageKey(view.group.id);
 
@@ -83,6 +89,35 @@ export function GuestView({ view }: { view: GroupView }) {
   const myTransfers = me ? view.transfers.filter((t) => t.fromId === me.id) : [];
   const incomingTransfers = me ? view.transfers.filter((t) => t.toId === me.id) : [];
   const myClaims = me ? view.settlements.filter((s) => s.fromId === me.id) : [];
+  const myLeaveRequests = me ? view.leaveRequests.filter((r) => r.memberId === me.id) : [];
+  const leavePending = myLeaveRequests.some((r) => r.status === 'pending');
+  const hasPendingPayment = me
+    ? view.settlements.some((s) => s.status === 'pending' && (s.fromId === me.id || s.toId === me.id))
+    : false;
+  const canAskLeave = Boolean(me) && myBalance === 0 && !hasPendingPayment && !leavePending;
+
+  function openLeave() {
+    setLeaveError(null);
+    setLeaveBusy(false);
+    setLeaveOpen(true);
+  }
+
+  async function askToLeave() {
+    if (!me) return;
+    setLeaveBusy(true);
+    setLeaveError(null);
+    try {
+      await apiRequest(`/api/g/${view.group.id}/${view.group.token}/leave-requests`, {
+        method: 'POST',
+        body: { memberId: me.id },
+      });
+      setLeaveOpen(false);
+      router.refresh();
+    } catch (err) {
+      setLeaveError(err instanceof Error ? err.message : 'Could not send your request.');
+      setLeaveBusy(false);
+    }
+  }
 
   const pendingClaimFor = (t: TransferView) =>
     view.settlements.find(
@@ -92,6 +127,7 @@ export function GuestView({ view }: { view: GroupView }) {
   function openPay(target: TransferView) {
     payKeyRef.current = newIdempotencyKey();
     setPayError(null);
+    playSound('openUpi');
     setPayTarget(target);
   }
 
@@ -127,9 +163,12 @@ export function GuestView({ view }: { view: GroupView }) {
             <LogoMark size={34} />
             <span className="font-display text-2xl leading-none font-semibold tracking-tight">Crumbs</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-coin px-3 py-1 text-xs font-extrabold text-on-light shadow-chip">
-            <Icon name="users" size={12} />
-            Guest view
+          <span className="flex items-center gap-2">
+            <SoundToggle className="inline-flex items-center gap-1.5 rounded-[12px] border-2 border-ink bg-surface px-2.5 py-1 text-xs font-extrabold text-ink shadow-chip transition hover:bg-coin-soft" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-coin px-3 py-1 text-xs font-extrabold text-on-light shadow-chip">
+              <Icon name="users" size={12} />
+              Guest view
+            </span>
           </span>
         </div>
       </header>
@@ -218,6 +257,36 @@ export function GuestView({ view }: { view: GroupView }) {
                       size={82}
                       className="hidden shrink-0 sm:inline-block"
                     />
+                  </div>
+                </section>
+
+                {/* Ask to leave */}
+                <section className="card animate-rise [animation-delay:30ms] p-5 sm:p-6" aria-labelledby="leave-title">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <h2 id="leave-title" className="font-display text-lg leading-tight font-semibold">
+                        Leaving the group?
+                      </h2>
+                      <p className="mt-0.5 text-sm font-medium text-ink-soft">
+                        {leavePending
+                          ? 'Your request is waiting for the organiser to review it.'
+                          : myBalance !== 0
+                            ? 'You can ask to leave when your balance is zero.'
+                            : hasPendingPayment
+                              ? 'You can ask to leave after the organiser reviews your pending payments.'
+                              : 'You can ask the organiser to remove you. Your past expenses stay on record.'}
+                      </p>
+                    </div>
+                    {leavePending ? (
+                      <span className="badge badge-pending px-3 py-1.5">
+                        <Icon name="clock" size={13} />
+                        Request pending
+                      </span>
+                    ) : canAskLeave ? (
+                      <button type="button" className="btn btn-danger btn-sm shrink-0" onClick={openLeave}>
+                        Ask to leave
+                      </button>
+                    ) : null}
                   </div>
                 </section>
 
@@ -452,6 +521,33 @@ export function GuestView({ view }: { view: GroupView }) {
           </>
         )}
       </main>
+
+      <Modal
+        open={leaveOpen}
+        onClose={() => setLeaveOpen(false)}
+        title="Ask to leave this group?"
+        subtitle="The organiser approves or rejects your request. You keep your history."
+        maxWidth="sm:max-w-md"
+      >
+        <div className="space-y-4">
+          <p className="text-sm leading-relaxed font-medium text-ink-soft">
+            Send a request to leave “{view.group.name}”. Your balance is zero and you have no pending payments.
+          </p>
+          {leaveError ? (
+            <p role="alert" className="rounded-xl bg-owe-soft px-3.5 py-2.5 text-sm font-semibold text-owe">
+              {leaveError}
+            </p>
+          ) : null}
+          <div className="flex flex-col-reverse gap-2 border-t-2 border-ink pt-4 sm:flex-row sm:justify-end">
+            <button type="button" className="btn btn-ghost" onClick={() => setLeaveOpen(false)} disabled={leaveBusy}>
+              Cancel
+            </button>
+            <button type="button" className="btn btn-danger" onClick={askToLeave} disabled={leaveBusy}>
+              {leaveBusy ? 'Sending…' : 'Ask to leave'}
+            </button>
+          </div>
+        </div>
+      </Modal>
 
       {payTarget && me ? (
         <UpiPayDialog

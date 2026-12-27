@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Icon, LogoMark } from '@/components/icons';
+import { SoundToggle } from '@/components/SoundToggle';
 import { getCurrentUser } from '@/server/session';
 import { AuthForm } from './AuthForm';
 
@@ -62,6 +63,7 @@ export default async function SignInPage({
 
       {/* Form panel */}
       <main className="relative flex flex-col items-center justify-center px-5 py-12">
+        <SoundToggle className="btn btn-ghost btn-sm absolute top-4 right-4" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-accent/10 to-transparent lg:hidden" />
         <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden" aria-label="Crumbs home">
           <LogoMark size={34} />

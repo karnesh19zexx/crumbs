@@ -21,7 +21,9 @@ type IconName =
   | 'info'
   | 'refresh'
   | 'external'
-  | 'lock';
+  | 'lock'
+  | 'volume'
+  | 'volume-off';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   'arrow-right': <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -116,6 +118,18 @@ const PATHS: Record<IconName, React.ReactNode> = {
     <>
       <rect x="5" y="11" width="14" height="9" rx="2" />
       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
+      <path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+    </>
+  ),
+  'volume-off': (
+    <>
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
     </>
   ),
 };

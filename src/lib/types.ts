@@ -43,6 +43,16 @@ export type ActivityView = {
   createdAt: number;
 };
 
+export type LeaveRequestStatus = 'pending' | 'approved' | 'rejected';
+
+export type LeaveRequestView = {
+  id: string;
+  memberId: string;
+  status: LeaveRequestStatus;
+  createdAt: number;
+  reviewedAt: number | null;
+};
+
 export type TransferView = { fromId: string; toId: string; amountPaise: number };
 
 export type BalanceView = { memberId: string; balancePaise: number };
@@ -60,6 +70,7 @@ export type GroupView = {
   settlements: SettlementView[];
   transfers: TransferView[];
   balances: BalanceView[];
+  leaveRequests: LeaveRequestView[];
   activity: ActivityView[];
   totalSpentPaise: number;
 };

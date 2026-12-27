@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { formatInr } from '@/domain/money';
 import { apiRequest, formatDateTime, timeAgo } from '@/lib/api';
-import type { MemberView, SettlementView } from '@/lib/types';
+import { playSound } from '@/lib/sound';
+import type { BalanceView, MemberView, SettlementView } from '@/lib/types';
 import { Avatar } from '../Avatar';
 import { Icon } from '../icons';
 
@@ -16,10 +17,12 @@ const STATUS_LABEL: Record<SettlementView['status'], string> = {
 export function PaymentsCard({
   settlements,
   members,
+  balances,
   onRefresh,
 }: {
   settlements: SettlementView[];
   members: MemberView[];
+  balances: BalanceView[];
   onRefresh: () => void;
 }) {
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -34,6 +37,17 @@ export function PaymentsCard({
     setError(null);
     try {
       await apiRequest(`/api/settlements/${settlement.id}`, { method: 'PATCH', body: { status } });
+      if (status === 'confirmed') {
+        playSound('confirmed');
+        const next = new Map(balances.map((b) => [b.memberId, b.balancePaise]));
+        next.set(settlement.fromId, (next.get(settlement.fromId) ?? 0) + settlement.amountPaise);
+        next.set(settlement.toId, (next.get(settlement.toId) ?? 0) - settlement.amountPaise);
+        const active = members.filter((m) => m.active);
+        const allSettled = active.length > 0 && active.every((m) => (next.get(m.id) ?? 0) === 0);
+        if (allSettled) window.setTimeout(() => playSound('allSettled'), 1150);
+      } else {
+        playSound('rejected');
+      }
       onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update this payment.');

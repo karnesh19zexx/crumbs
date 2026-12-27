@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { playSound } from '@/lib/sound';
 import { Icon } from './icons';
 
 export function CopyButton({
@@ -50,6 +51,7 @@ export function CopyButton({
     }
     if (ok) {
       setCopied(true);
+      playSound('copy');
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
     }

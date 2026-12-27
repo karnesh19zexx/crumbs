@@ -66,3 +66,15 @@ export const guestSettlementSchema = z.object({
 export const reviewSettlementSchema = z.object({
   status: z.enum(['confirmed', 'rejected']),
 });
+
+export const deleteGroupSchema = z.object({
+  confirmName: z.string().trim().min(1, 'Type the group name to confirm.').max(60, 'Type the group name to confirm.'),
+});
+
+export const leaveRequestSchema = z.object({
+  memberId: z.string().min(1, 'Pick who is asking to leave.'),
+});
+
+export const reviewLeaveRequestSchema = z.object({
+  status: z.enum(['approved', 'rejected']),
+});

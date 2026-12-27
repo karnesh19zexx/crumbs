@@ -19,7 +19,7 @@ export type GuestSettlementInput = {
 async function groupForGuestToken(groupId: string, token: string) {
   const db = await getDb();
   const [group] = await db.select().from(groups).where(eq(groups.id, groupId)).limit(1);
-  if (!group || !verifyInviteToken(group.id, group.linkVersion, token)) {
+  if (!group || group.deletedAt !== null || !verifyInviteToken(group.id, group.linkVersion, token)) {
     throw new AppError(410, 'This invite link is no longer valid. Ask the organiser for a new link.');
   }
   return group;

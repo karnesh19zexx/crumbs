@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Fredoka, Nunito } from 'next/font/google';
 import { MotionProvider } from '@/components/MotionProvider';
+import { SoundProvider } from '@/components/SoundProvider';
 import './globals.css';
 
 const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
       <body className="min-h-dvh antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <SoundProvider>{children}</SoundProvider>
+        </MotionProvider>
       </body>
     </html>
   );

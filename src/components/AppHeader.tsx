@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { apiRequest } from '@/lib/api';
 import type { SessionUserView } from '@/lib/types';
 import { Icon, LogoMark } from './icons';
+import { SoundToggle } from './SoundToggle';
 
 export function AppHeader({ user, backHref }: { user: SessionUserView; backHref?: { href: string; label: string } }) {
   const router = useRouter();
@@ -49,6 +50,7 @@ export function AppHeader({ user, backHref }: { user: SessionUserView; backHref?
           <span className="hidden max-w-[14rem] truncate text-sm text-muted md:inline" title={user.email}>
             {user.name}
           </span>
+          <SoundToggle />
           <button type="button" onClick={signOut} disabled={busy} className="btn btn-ghost btn-sm">
             <Icon name="logout" size={14} />
             {busy ? 'Signing out…' : 'Sign out'}

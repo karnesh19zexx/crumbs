@@ -8,6 +8,7 @@ import type { ExpenseView, GroupView as GroupViewData } from '@/lib/types';
 import { Icon } from '../icons';
 import { ActivityCard } from './ActivityCard';
 import { BalancesCard } from './BalancesCard';
+import { DeleteGroupDialog } from './DeleteGroupDialog';
 import { ExpenseDialog } from './ExpenseDialog';
 import { ExpensesCard } from './ExpensesCard';
 import { MembersCard } from './MembersCard';
@@ -57,7 +58,12 @@ export function GroupView({ view, appUrl }: { view: GroupViewData; appUrl?: stri
           <div className="min-w-0 space-y-6">
             <BalancesCard members={view.members} balances={view.balances} transfers={view.transfers} />
             <div id="payments" className="scroll-mt-24">
-              <PaymentsCard settlements={view.settlements} members={view.members} onRefresh={refresh} />
+              <PaymentsCard
+                settlements={view.settlements}
+                members={view.members}
+                balances={view.balances}
+                onRefresh={refresh}
+              />
             </div>
             <ExpensesCard
               expenses={view.expenses}
@@ -70,7 +76,13 @@ export function GroupView({ view, appUrl }: { view: GroupViewData; appUrl?: stri
 
           <div className="min-w-0 space-y-6">
             <ShareCard group={view.group} appUrl={appUrl} onRefresh={refresh} />
-            <MembersCard groupId={view.group.id} members={view.members} balances={view.balances} onRefresh={refresh} />
+            <MembersCard
+              groupId={view.group.id}
+              members={view.members}
+              balances={view.balances}
+              leaveRequests={view.leaveRequests}
+              onRefresh={refresh}
+            />
             <ActivityCard activity={view.activity} />
           </div>
         </div>
@@ -78,6 +90,15 @@ export function GroupView({ view, appUrl }: { view: GroupViewData; appUrl?: stri
         <p className="mt-10 text-center text-xs text-muted">
           Crumbs never holds money. Payments go directly between members through UPI.
         </p>
+        <div className="mt-6 flex justify-center">
+          <DeleteGroupDialog
+            groupId={view.group.id}
+            groupName={view.group.name}
+            members={view.members}
+            balances={view.balances}
+            settlements={view.settlements}
+          />
+        </div>
       </main>
 
       <ExpenseDialog

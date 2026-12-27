@@ -5,6 +5,7 @@ import { formatInr, paiseFromInput } from '@/domain/money';
 import { splitByRatio, splitEqual } from '@/domain/split';
 import type { ExpenseView, MemberView, SplitInput, SplitMode } from '@/lib/types';
 import { apiRequest, newIdempotencyKey } from '@/lib/api';
+import { playSound } from '@/lib/sound';
 import { Avatar } from '../Avatar';
 import { Icon } from '../icons';
 import { Modal } from '../Modal';
@@ -143,6 +144,16 @@ export function ExpenseDialog({
     return { kind: 'exact', total, complete };
   }, [amountPaise, mode, participants, equalIds, ratio, exact]);
 
+  // Play a crisp snap when a user action changes the split preview.
+  const previewRef = useRef<Preview | null>(null);
+  previewRef.current = preview;
+  const [snapTick, setSnapTick] = useState(0);
+  const snapPreview = () => setSnapTick((n) => n + 1);
+  useEffect(() => {
+    if (snapTick === 0) return;
+    if (previewRef.current) playSound('splitPreview');
+  }, [snapTick]);
+
   const exactPreview = preview?.kind === 'exact' ? preview : null;
   const exactRemaining = amountPaise && exactPreview ? amountPaise - exactPreview.total : 0;
   const exactReady = Boolean(amountPaise && exactPreview && exactPreview.complete && exactPreview.total === amountPaise);
@@ -154,6 +165,7 @@ export function ExpenseDialog({
 
   function toggleEqual(id: string) {
     setEqualIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    snapPreview();
   }
 
   function setRatioDefault(id: string) {
@@ -213,6 +225,7 @@ export function ExpenseDialog({
         await apiRequest(`/api/expenses/${expense.id}`, { method: 'PATCH', body });
       } else {
         await apiRequest(`/api/groups/${groupId}/expenses`, { method: 'POST', body });
+        playSound('addExpense');
       }
       onSaved();
     } catch (err) {
@@ -268,6 +281,7 @@ export function ExpenseDialog({
                   placeholder="0.00"
                   value={amountInput}
                   onChange={(e) => setAmountInput(e.target.value)}
+                  onBlur={snapPreview}
                   autoComplete="off"
                 />
               </div>
@@ -306,6 +320,7 @@ export function ExpenseDialog({
                         return next;
                       });
                     }
+                    snapPreview();
                   }}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
                     mode === m.id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
@@ -361,6 +376,7 @@ export function ExpenseDialog({
                             placeholder="0"
                             value={exact[m.id] ?? ''}
                             onChange={(e) => setExact((prev) => ({ ...prev, [m.id]: e.target.value }))}
+                            onBlur={snapPreview}
                             aria-label={`${m.name}’s share in rupees`}
                           />
                         </div>
@@ -374,6 +390,7 @@ export function ExpenseDialog({
                             value={ratio[m.id] ?? '1'}
                             onChange={(e) => setRatio((prev) => ({ ...prev, [m.id]: e.target.value }))}
                             onFocus={() => setRatioDefault(m.id)}
+                            onBlur={snapPreview}
                             aria-label={`${m.name}’s ratio`}
                           />
                           <span className="w-16 text-right text-sm text-ink-soft tabular-nums">

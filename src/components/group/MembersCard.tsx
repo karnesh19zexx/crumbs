@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { formatInr } from '@/domain/money';
 import { apiRequest } from '@/lib/api';
-import type { BalanceView, MemberView } from '@/lib/types';
+import { playSound } from '@/lib/sound';
+import type { BalanceView, LeaveRequestView, MemberView } from '@/lib/types';
 import { Avatar } from '../Avatar';
 import { Icon } from '../icons';
 
@@ -11,11 +12,13 @@ export function MembersCard({
   groupId,
   members,
   balances,
+  leaveRequests,
   onRefresh,
 }: {
   groupId: string;
   members: MemberView[];
   balances: BalanceView[];
+  leaveRequests: LeaveRequestView[];
   onRefresh: () => void;
 }) {
   const [name, setName] = useState('');
@@ -30,6 +33,21 @@ export function MembersCard({
 
   const active = members.filter((m) => m.active);
   const removed = members.filter((m) => !m.active);
+  const pendingLeave = leaveRequests.filter((r) => r.status === 'pending');
+
+  async function reviewLeave(r: LeaveRequestView, status: 'approved' | 'rejected') {
+    setRowBusy(r.memberId);
+    setError(null);
+    try {
+      await apiRequest(`/api/leave-requests/${r.id}`, { method: 'PATCH', body: { status } });
+      if (status === 'approved') playSound('removePerson');
+      onRefresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not review the leave request.');
+    } finally {
+      setRowBusy(null);
+    }
+  }
 
   async function add(e: React.FormEvent) {
     e.preventDefault();
@@ -46,6 +64,7 @@ export function MembersCard({
       });
       setName('');
       setUpiId('');
+      playSound('addPerson');
       onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not add the member.');
@@ -87,6 +106,7 @@ export function MembersCard({
     setError(null);
     try {
       await apiRequest(`/api/members/${m.id}`, { method: 'DELETE' });
+      playSound('removePerson');
       onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not remove the member.');
@@ -100,6 +120,7 @@ export function MembersCard({
     setError(null);
     try {
       await apiRequest(`/api/members/${m.id}`, { method: 'PATCH', body: { active: true } });
+      playSound('addPerson');
       onRefresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not add the member back.');
@@ -125,6 +146,45 @@ export function MembersCard({
         <p role="alert" className="mx-5 mt-4 rounded-xl bg-danger-soft px-3.5 py-2.5 text-sm text-danger sm:mx-6">
           {error}
         </p>
+      ) : null}
+
+      {pendingLeave.length > 0 ? (
+        <div className="border-b border-line px-5 py-3.5 sm:px-6" aria-label="Leave requests">
+          <p className="eyebrow mb-2">Leave requests</p>
+          <ul className="space-y-2.5">
+            {pendingLeave.map((r) => {
+              const m = members.find((x) => x.id === r.memberId);
+              const busy = rowBusy === r.memberId;
+              return (
+                <li key={r.id} className={`flex flex-wrap items-center gap-2 ${busy ? 'opacity-60' : ''}`}>
+                  <Avatar name={m?.name ?? '?'} size="sm" />
+                  <span className="min-w-0 flex-1 truncate text-sm">
+                    <span className="font-semibold text-ink">{m?.name ?? 'Former member'}</span>{' '}
+                    <span className="text-muted">asked to leave</span>
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-accent btn-sm"
+                    onClick={() => reviewLeave(r, 'approved')}
+                    disabled={busy}
+                  >
+                    <Icon name="check" size={13} />
+                    Approve
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    onClick={() => reviewLeave(r, 'rejected')}
+                    disabled={busy}
+                  >
+                    <Icon name="close" size={13} />
+                    Reject
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       ) : null}
 
       {active.length === 0 ? (

@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { buildUpiUri } from '@/domain/upi';
 import { formatInr } from '@/domain/money';
+import { playSound } from '@/lib/sound';
 import { CopyButton } from './CopyButton';
 import { Crumbo } from './Crumbo';
 import { Icon } from './icons';
@@ -71,6 +72,7 @@ export function UpiPayDialog({
     setError(null);
     try {
       await onConfirmPaid();
+      playSound('ivePaid');
       setDone(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not save your payment. Please try again.');
@@ -145,7 +147,7 @@ export function UpiPayDialog({
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <a href={upiUri} className="btn btn-primary w-full">
+            <a href={upiUri} className="btn btn-primary w-full" onClick={() => playSound('openUpi')}>
               <Icon name="external" size={15} />
               Open UPI app
             </a>
