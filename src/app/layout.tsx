@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif } from 'next/font/google';
+import { Fredoka, Nunito } from 'next/font/google';
+import { MotionProvider } from '@/components/MotionProvider';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const instrument = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
-  display: 'swap',
-});
+const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: process.env.APP_URL ? new URL(process.env.APP_URL) : undefined,
@@ -25,15 +20,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f8f2e8',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fff4d6' },
+    { media: '(prefers-color-scheme: dark)', color: '#1e1430' },
+  ],
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
-      <body className="min-h-dvh antialiased">{children}</body>
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
+      <body className="min-h-dvh antialiased">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

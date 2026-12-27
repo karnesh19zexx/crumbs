@@ -41,25 +41,25 @@ export function Modal({
       <button
         type="button"
         aria-label="Close dialog"
-        className="animate-fade absolute inset-0 cursor-default bg-ink/45 backdrop-blur-[3px]"
+        className="animate-fade absolute inset-0 cursor-default bg-[#2b1b3d]/55 backdrop-blur-[3px]"
         onClick={onClose}
         tabIndex={-1}
       />
       <div
-        className={`animate-pop relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-lift sm:rounded-[1.75rem] ${maxWidth}`}
+        className={`animate-pop relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[20px] border-2 border-ink bg-surface shadow-lift sm:rounded-[20px] ${maxWidth}`}
         aria-labelledby={labelledBy}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b-2 border-ink px-5 py-4 sm:px-6">
           <div>
-            <h2 id={labelledBy} className="font-display text-2xl leading-tight text-ink">
+            <h2 id={labelledBy} className="font-display text-2xl leading-tight font-semibold text-ink">
               {title}
             </h2>
-            {subtitle ? <p className="mt-0.5 text-sm text-muted">{subtitle}</p> : null}
+            {subtitle ? <p className="mt-0.5 text-sm font-medium text-ink-soft">{subtitle}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-paper hover:text-ink"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink transition hover:bg-coin-soft"
             aria-label="Close"
           >
             <Icon name="close" size={18} />

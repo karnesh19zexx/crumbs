@@ -1,36 +1,103 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+/* The Cookie Bank: butter and plum themes, jam buttons, coin yellow. */
+:root {
+  color-scheme: light dark;
+
+  --c-bg: #fff4d6;
+  --c-surface: #ffffff;
+  --c-ink: #2b1b3d;
+  --c-ink-soft: #58456f;
+  --c-muted: #6f5c86;
+  --c-line: #2b1b3d;
+  --c-primary: #ff6b4a;
+  --c-primary-hover: #ff8164;
+  --c-primary-ink: #b83a1e;
+  --c-primary-soft: #ffe3d8;
+  --c-on-primary: #2b1b3d;
+  --c-money: #0f7a4f;
+  --c-money-soft: #dff4e9;
+  --c-owe: #c22f4e;
+  --c-owe-soft: #fbe2e8;
+  --c-coin: #ffc93c;
+  --c-coin-soft: #fff0bf;
+  --c-amber: #8a5a00;
+  --c-amber-soft: #ffefc2;
+  --c-violet: #6f4d9c;
+  --c-violet-soft: #efe6fb;
+  --c-paper-deep: #fbe7b8;
+  --c-on-dark: #fff4d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #1e1430;
+    --c-surface: #2c1f45;
+    --c-ink: #fff4d6;
+    --c-ink-soft: #e6d8c4;
+    --c-muted: #bdaecf;
+    --c-line: #fff4d6;
+    --c-primary: #ff8266;
+    --c-primary-hover: #ff9a83;
+    --c-primary-ink: #ffc5b7;
+    --c-primary-soft: #4a2a45;
+    --c-on-primary: #2b1b3d;
+    --c-money: #4ade9b;
+    --c-money-soft: #23443f;
+    --c-owe: #ff8fa3;
+    --c-owe-soft: #4a2438;
+    --c-coin: #ffc93c;
+    --c-coin-soft: #45391f;
+    --c-amber: #ffd166;
+    --c-amber-soft: #44381e;
+    --c-violet: #c4a8f5;
+    --c-violet-soft: #382a55;
+    --c-paper-deep: #271a3e;
+    --c-on-dark: #fff4d6;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Crumbs palette: cookie brown, cream and a warm ink. */
-  --color-paper: #f8f2e8;
-  --color-paper-deep: #efe5d4;
-  --color-ink: #2b1d14;
-  --color-ink-soft: #55433a;
-  --color-muted: #85756a;
-  --color-line: #e6dac9;
-  --color-line-strong: #d2c1ab;
-  --color-accent: #a35a2a;
-  --color-accent-dark: #82441c;
-  --color-accent-soft: #f5e6d6;
-  --color-leaf: #0f8a63;
-  --color-leaf-dark: #0b6b4e;
-  --color-leaf-soft: #e1f2e9;
-  --color-leaf-bright: #93e3c4;
-  --color-violet: #6f4d9c;
-  --color-violet-soft: #eee6f6;
-  --color-danger: #c43c3f;
-  --color-danger-soft: #fbeaea;
-  --color-amber: #9a6312;
-  --color-amber-soft: #f9efd9;
+  --color-paper: var(--c-bg);
+  --color-paper-deep: var(--c-paper-deep);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line);
+  --color-accent: var(--c-primary);
+  --color-accent-dark: var(--c-primary-ink);
+  --color-accent-soft: var(--c-primary-soft);
+  --color-on-primary: var(--c-on-primary);
+  --color-leaf: var(--c-money);
+  --color-leaf-dark: var(--c-money);
+  --color-leaf-soft: var(--c-money-soft);
+  --color-leaf-bright: var(--c-money);
+  --color-money: var(--c-money);
+  --color-money-soft: var(--c-money-soft);
+  --color-owe: var(--c-owe);
+  --color-owe-soft: var(--c-owe-soft);
+  --color-coin: var(--c-coin);
+  --color-coin-soft: var(--c-coin-soft);
+  --color-violet: var(--c-violet);
+  --color-violet-soft: var(--c-violet-soft);
+  --color-danger: var(--c-owe);
+  --color-danger-soft: var(--c-owe-soft);
+  --color-amber: var(--c-amber);
+  --color-amber-soft: var(--c-amber-soft);
 
-  --shadow-card: 0 1px 2px rgba(43, 29, 20, 0.04), 0 14px 34px -22px rgba(43, 29, 20, 0.24);
-  --shadow-lift: 0 2px 6px rgba(43, 29, 20, 0.05), 0 28px 56px -24px rgba(43, 29, 20, 0.32);
+  --radius-card: 20px;
 
-  --animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --shadow-card: 4px 4px 0 0 var(--c-ink);
+  --shadow-lift: 6px 6px 0 0 var(--c-ink);
+  --shadow-chip: 3px 3px 0 0 var(--c-ink);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade: fade 0.25s ease-out both;
   --animate-pop: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 
@@ -54,20 +121,21 @@
     scroll-behavior: smooth;
   }
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
   ::selection {
-    background: var(--color-accent);
-    color: #fff;
+    background: var(--c-coin);
+    color: #2b1b3d;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 3px solid var(--c-primary);
     outline-offset: 2px;
-    border-radius: 8px;
+    border-radius: 12px;
   }
   button,
   [role="button"] {
@@ -76,59 +144,73 @@
   button:disabled {
     cursor: not-allowed;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fredoka), ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    font-weight: 600;
+  }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-[16px] border-2 border-ink px-5 py-2.5 text-sm font-extrabold whitespace-nowrap shadow-chip transition duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: none;
   }
   .btn-primary {
-    @apply bg-ink text-white shadow-sm hover:bg-ink/88 active:scale-[0.98];
+    @apply bg-accent text-on-primary hover:bg-accent/90;
   }
   .btn-accent {
-    @apply bg-accent text-white shadow-sm hover:bg-accent-dark active:scale-[0.98];
+    @apply bg-accent text-on-primary hover:bg-accent/90;
   }
   .btn-ghost {
-    @apply border border-line bg-white text-ink hover:border-line-strong hover:bg-paper/60 active:scale-[0.98];
+    @apply bg-surface text-ink hover:bg-coin-soft;
   }
   .btn-danger {
-    @apply bg-danger-soft text-danger hover:bg-danger hover:text-white active:scale-[0.98];
+    @apply bg-owe-soft text-owe hover:bg-owe hover:text-white;
   }
   .btn-sm {
-    @apply gap-1 px-3.5 py-1.5 text-xs;
+    @apply gap-1 rounded-[12px] px-3.5 py-1.5 text-xs;
+  }
+  .btn-sm:active:not(:disabled) {
+    transform: translateY(2px);
   }
   .input {
-    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-3 focus:ring-accent/15 disabled:opacity-60;
+    @apply w-full rounded-[14px] border-2 border-ink bg-surface px-3.5 py-2.5 text-sm text-ink transition outline-none placeholder:text-muted/70 focus:ring-3 focus:ring-accent/30 disabled:opacity-60;
   }
   .label {
-    @apply mb-1.5 block text-[11px] font-semibold tracking-[0.08em] text-muted uppercase;
+    @apply mb-1.5 block text-[11px] font-extrabold tracking-[0.08em] text-ink-soft uppercase;
   }
   .card {
-    @apply rounded-[1.25rem] border border-line bg-white shadow-card;
+    @apply rounded-[20px] border-2 border-ink bg-surface shadow-card;
   }
   .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap;
+    @apply inline-flex items-center gap-1 rounded-full border border-ink/25 px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap;
   }
   .badge-pending {
     @apply bg-amber-soft text-amber;
   }
   .badge-confirmed {
-    @apply bg-leaf-soft text-leaf-dark;
+    @apply bg-money-soft text-money;
   }
   .badge-rejected {
-    @apply bg-danger-soft text-danger;
+    @apply bg-owe-soft text-owe;
   }
   .badge-neutral {
     @apply bg-paper-deep text-ink-soft;
   }
   .eyebrow {
-    @apply text-[11px] font-semibold tracking-[0.14em] text-muted uppercase;
+    @apply text-[11px] font-extrabold tracking-[0.14em] text-ink-soft uppercase;
   }
   .card-title {
-    @apply font-display text-xl leading-tight text-ink;
+    @apply font-display text-xl leading-tight font-semibold text-ink;
   }
   .amount {
-    @apply font-semibold tabular-nums;
+    @apply font-bold tabular-nums;
   }
   .mono {
     @apply font-mono text-xs;
@@ -141,6 +223,9 @@
   }
   .no-scrollbar {
     scrollbar-width: none;
+  }
+  .hard-shadow {
+    box-shadow: 4px 4px 0 0 var(--c-ink);
   }
 }
 

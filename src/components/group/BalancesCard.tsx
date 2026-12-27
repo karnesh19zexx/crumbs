@@ -3,6 +3,7 @@
 import { formatInr } from '@/domain/money';
 import type { BalanceView, MemberView, TransferView } from '@/lib/types';
 import { Avatar } from '../Avatar';
+import { Crumbo } from '../Crumbo';
 import { Icon } from '../icons';
 
 export function BalancesCard({
@@ -19,23 +20,21 @@ export function BalancesCard({
 
   return (
     <section className="card" aria-labelledby="balances-title">
-      <div className="border-b border-line px-5 py-4 sm:px-6">
+      <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
         <h2 id="balances-title" className="card-title">
           Who pays whom
         </h2>
-        <p className="mt-0.5 text-sm text-muted">The fewest sensible payments that clear every balance.</p>
+        <p className="mt-0.5 text-sm font-medium text-ink-soft">The fewest sensible payments that clear every balance.</p>
       </div>
 
       {transfers.length === 0 ? (
-        <div className="flex flex-col items-center px-5 py-8 text-center sm:px-6">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-leaf-soft text-leaf-dark">
-            <Icon name="check" size={24} />
-          </span>
-          <h3 className="mt-3 font-display text-xl">All settled up</h3>
-          <p className="mt-1 text-sm text-muted">Every active member has a zero balance.</p>
+        <div className="flex flex-col items-center px-5 py-7 text-center sm:px-6">
+          <Crumbo mood="sleepy" size={72} />
+          <h3 className="mt-2 font-display text-xl font-semibold">All square. Nap time.</h3>
+          <p className="mt-1 text-sm font-medium text-ink-soft">Every active member has a zero balance.</p>
         </div>
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y-2 divide-ink/15">
           {transfers.map((t) => {
             const from = byId.get(t.fromId);
             const to = byId.get(t.toId);
@@ -44,16 +43,16 @@ export function BalancesCard({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <Avatar name={from?.name ?? '?'} size="sm" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">
+                    <p className="truncate text-sm font-extrabold text-ink">
                       {from?.name ?? 'Former member'}
-                      <span className="mx-1.5 font-normal text-muted">pays</span>
+                      <span className="mx-1.5 font-semibold text-ink-soft">pays</span>
                       {to?.name ?? 'Former member'}
                     </p>
-                    <p className="mt-0.5 text-xs text-muted">
+                    <p className="mt-0.5 text-xs font-medium text-ink-soft">
                       {to?.upiId ? (
                         <span className="mono">UPI · {to.upiId}</span>
                       ) : (
-                        <span className="text-amber">No UPI ID on file for {to?.name ?? 'this member'}</span>
+                        <span className="font-semibold text-amber">No UPI ID on file for {to?.name ?? 'this member'}</span>
                       )}
                     </p>
                   </div>
@@ -66,7 +65,7 @@ export function BalancesCard({
       )}
 
       {active.length > 0 ? (
-        <div className="border-t border-line px-5 py-4 sm:px-6">
+        <div className="border-t-2 border-ink px-5 py-4 sm:px-6">
           <p className="eyebrow mb-3">Member balances</p>
           <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
             {active.map((m) => {
@@ -75,20 +74,20 @@ export function BalancesCard({
                 <li key={m.id} className="flex items-center justify-between gap-3">
                   <span className="flex min-w-0 items-center gap-2">
                     <Avatar name={m.name} size="sm" />
-                    <span className="truncate text-sm font-medium">{m.name}</span>
+                    <span className="truncate text-sm font-bold">{m.name}</span>
                   </span>
                   {balance > 0 ? (
-                    <span className="amount shrink-0 text-sm text-leaf-dark">+{formatInr(balance)}</span>
+                    <span className="amount shrink-0 text-sm text-money">+{formatInr(balance)}</span>
                   ) : balance < 0 ? (
-                    <span className="amount shrink-0 text-sm text-danger">−{formatInr(-balance)}</span>
+                    <span className="amount shrink-0 text-sm text-owe">−{formatInr(-balance)}</span>
                   ) : (
-                    <span className="shrink-0 text-xs text-muted">Settled</span>
+                    <span className="shrink-0 text-xs font-semibold text-ink-soft">Settled</span>
                   )}
                 </li>
               );
             })}
           </ul>
-          <p className="mt-3 text-xs text-muted">Positive (green) means the group owes that person.</p>
+          <p className="mt-3 text-xs font-medium text-ink-soft">Positive (green) means the group owes that person.</p>
         </div>
       ) : null}
     </section>
