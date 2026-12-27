@@ -63,7 +63,7 @@ export function AuthForm({ initialMode, initialError = null }: { initialMode: 's
               setError(null);
             }}
             className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition ${
-              mode === m ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
+              mode === m ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
             }`}
           >
             {m === 'signin' ? 'Sign in' : 'Create account'}
@@ -81,7 +81,7 @@ export function AuthForm({ initialMode, initialError = null }: { initialMode: 's
       </div>
 
       <div className="mt-6 space-y-4">
-        <a href="/api/auth/google/start" className="btn w-full gap-2.5 border border-line bg-white py-3 font-semibold text-ink hover:bg-paper">
+        <a href="/api/auth/google/start" className="btn btn-ghost w-full gap-2.5 py-3 font-semibold">
           <GoogleMark />
           Continue with Google
         </a>

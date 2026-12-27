@@ -37,7 +37,7 @@ export function AppHeader({ user, backHref }: { user: SessionUserView; backHref?
               </span>
               <Link
                 href={backHref.href}
-                className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full px-2 py-1 text-sm font-medium text-ink-soft transition hover:bg-white hover:text-ink"
+                className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full px-2 py-1 text-sm font-medium text-ink-soft transition hover:bg-surface hover:text-ink"
               >
                 <Icon name="arrow-left" size={15} />
                 <span className="truncate">{backHref.label}</span>

@@ -22,7 +22,7 @@ export function ActivityCard({ activity }: { activity: ActivityView[] }) {
               {i < activity.length - 1 ? (
                 <span aria-hidden="true" className="absolute top-4 left-[5px] h-full w-px bg-line" />
               ) : null}
-              <span aria-hidden="true" className="relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-white bg-line-strong" />
+              <span aria-hidden="true" className="relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 border-surface bg-line-strong" />
               <div className="min-w-0">
                 <p className="text-sm leading-snug text-ink-soft">{a.detail}</p>
                 <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">

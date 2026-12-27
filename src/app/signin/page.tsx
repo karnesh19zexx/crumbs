@@ -31,7 +31,7 @@ export default async function SignInPage({
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.05fr]">
       {/* Brand panel */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-white lg:flex xl:p-14">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-on-ink lg:flex xl:p-14">
         <div aria-hidden="true" className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-accent/30 blur-3xl" />
         <div aria-hidden="true" className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
         <Link href="/" className="relative flex items-center gap-3">
@@ -40,24 +40,24 @@ export default async function SignInPage({
         </Link>
         <div className="relative max-w-md">
           <p className="font-display text-[clamp(2.4rem,3.6vw,3.4rem)] leading-[1.04] tracking-[-0.015em]">
-            Shared expenses, <span className="text-leaf-bright italic">settled fairly.</span>
+            Shared expenses, <span className="text-green-on-ink italic">settled fairly.</span>
           </p>
-          <ul className="mt-8 space-y-3 text-[0.95rem] text-white/75">
+          <ul className="mt-8 space-y-3 text-[0.95rem] text-on-ink-soft">
             <li className="flex items-center gap-2.5">
-              <Icon name="check" size={16} className="text-leaf-bright" />
+              <Icon name="check" size={16} className="text-green-on-ink" />
               Friends join with one link, no sign-up
             </li>
             <li className="flex items-center gap-2.5">
-              <Icon name="check" size={16} className="text-leaf-bright" />
+              <Icon name="check" size={16} className="text-green-on-ink" />
               Split equally, by exact amount or by ratio
             </li>
             <li className="flex items-center gap-2.5">
-              <Icon name="check" size={16} className="text-leaf-bright" />
+              <Icon name="check" size={16} className="text-green-on-ink" />
               Payments settle through UPI, confirmed by you
             </li>
           </ul>
         </div>
-        <p className="relative text-xs text-white/45">Crumbs never holds money. Payments go directly through UPI.</p>
+        <p className="relative text-xs text-on-ink-muted">Crumbs never holds money. Payments go directly through UPI.</p>
       </aside>
 
       {/* Form panel */}

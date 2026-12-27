@@ -308,7 +308,7 @@ export function ExpenseDialog({
                     }
                   }}
                   className={`rounded-full px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${
-                    mode === m.id ? 'bg-white text-ink shadow-sm' : 'text-muted hover:text-ink'
+                    mode === m.id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {m.label}
@@ -332,7 +332,7 @@ export function ExpenseDialog({
                       {mode === 'equal' ? (
                         <input
                           type="checkbox"
-                          className="h-4 w-4 shrink-0 accent-[#a35a2a]"
+                          className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
                           checked={equalIds.includes(m.id)}
                           onChange={() => toggleEqual(m.id)}
                           aria-label={`Split with ${m.name}`}

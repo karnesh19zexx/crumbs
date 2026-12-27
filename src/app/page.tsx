@@ -68,7 +68,7 @@ export default async function HomePage() {
     type: 'svg',
     margin: 1,
     width: 132,
-    color: { dark: '#2b1d14', light: '#ffffff' },
+    color: { dark: '#2b1b3d', light: '#ffffff' },
   }).catch(() => null);
 
   return (
@@ -114,14 +114,14 @@ export default async function HomePage() {
         {/* Hero */}
         <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pt-12 pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:pt-20 lg:pb-28">
           <div className="animate-rise">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-ink-soft">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-soft">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               For hostel rooms, trips and flatmates
             </p>
             <h1 className="mt-6 font-display text-[clamp(2.9rem,7.4vw,5.4rem)] leading-[0.96] tracking-[-0.02em] text-ink">
               Split the bill.
               <br />
-              <span className="text-accent italic">Settle in one tap.</span>
+              <span className="text-accent-dark italic">Settle in one tap.</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
               Shared food, rent, Wi-Fi, trip costs. Crumbs keeps track of who paid what, works out who pays
@@ -138,15 +138,15 @@ export default async function HomePage() {
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
               <li className="flex items-center gap-1.5">
-                <Icon name="check" size={15} className="text-accent" />
+                <Icon name="check" size={15} className="text-accent-dark" />
                 No sign-up for friends
               </li>
               <li className="flex items-center gap-1.5">
-                <Icon name="check" size={15} className="text-accent" />
+                <Icon name="check" size={15} className="text-accent-dark" />
                 UPI, QR and copy-ID fallback
               </li>
               <li className="flex items-center gap-1.5">
-                <Icon name="check" size={15} className="text-accent" />
+                <Icon name="check" size={15} className="text-accent-dark" />
                 Works in any browser
               </li>
             </ul>
@@ -156,7 +156,7 @@ export default async function HomePage() {
           <div className="relative mx-auto w-full max-w-md lg:mr-0">
             <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/15 via-transparent to-violet/15 blur-2xl" />
 
-            <div className="animate-rise relative rounded-[1.75rem] border border-line bg-white p-5 shadow-lift [animation-delay:120ms] sm:p-6">
+            <div className="animate-rise relative rounded-[1.75rem] border border-line bg-surface p-5 shadow-lift [animation-delay:120ms] sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="eyebrow">Guest view</p>
@@ -165,18 +165,18 @@ export default async function HomePage() {
                 <span className="badge badge-neutral">5 members</span>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-ink px-5 py-5 text-white">
-                <p className="text-xs font-medium text-white/60">Hi Asha, you owe</p>
+              <div className="mt-5 rounded-2xl bg-ink px-5 py-5 text-on-ink">
+                <p className="text-xs font-medium text-on-ink-muted">Hi Asha, you owe</p>
                 <p className="mt-1 font-display text-5xl leading-none tracking-tight">₹1,240</p>
-                <p className="mt-2 text-sm text-white/70">
-                  to <span className="font-semibold text-white">Ravi Kumar</span> · ravi@okaxis
+                <p className="mt-2 text-sm text-on-ink-soft">
+                  to <span className="font-semibold text-on-ink">Ravi Kumar</span> · ravi@okaxis
                 </p>
                 <div className="mt-4 flex gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-on-primary">
                     Pay via UPI
                     <Icon name="external" size={13} />
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/85">
+                  <span className="inline-flex items-center rounded-full border border-on-ink/25 px-4 py-2 text-xs font-semibold text-on-ink">
                     I’ve paid
                   </span>
                 </div>
@@ -208,7 +208,7 @@ export default async function HomePage() {
             </div>
 
             {sampleQr ? (
-              <div className="animate-rise absolute -bottom-8 -left-3 hidden rounded-2xl border border-line bg-white p-3 shadow-lift [animation-delay:260ms] sm:block lg:-left-10">
+              <div className="animate-rise absolute -bottom-8 -left-3 hidden rounded-2xl border border-line bg-surface p-3 shadow-lift [animation-delay:260ms] sm:block lg:-left-10">
                 <div
                   className="h-[104px] w-[104px] [&>svg]:h-full [&>svg]:w-full"
                   aria-hidden="true"
@@ -218,7 +218,7 @@ export default async function HomePage() {
               </div>
             ) : null}
 
-            <div className="animate-rise absolute -top-5 -right-2 flex items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2.5 shadow-lift [animation-delay:320ms] lg:-right-6">
+            <div className="animate-rise absolute -top-5 -right-2 flex items-center gap-2 rounded-2xl border border-line bg-surface px-3.5 py-2.5 shadow-lift [animation-delay:320ms] lg:-right-6">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-soft text-amber">
                 <Icon name="clock" size={16} />
               </span>
@@ -231,7 +231,7 @@ export default async function HomePage() {
         </section>
 
         {/* How it works */}
-        <section id="how" className="border-y border-line bg-white/60">
+        <section id="how" className="border-y border-line bg-surface/60">
           <div className="mx-auto w-full max-w-6xl px-5 py-20 lg:py-24">
             <div className="max-w-2xl">
               <p className="eyebrow">How it works</p>
@@ -242,7 +242,7 @@ export default async function HomePage() {
             <ol className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
               {STEPS.map((step) => (
                 <li key={step.n} className="relative border-t border-ink/15 pt-5">
-                  <span className="font-mono text-xs font-semibold tracking-widest text-accent">{step.n}</span>
+                  <span className="font-mono text-xs font-semibold tracking-widest text-accent-dark">{step.n}</span>
                   <h3 className="mt-3 font-display text-2xl leading-tight">{step.title}</h3>
                   <p className="mt-2.5 text-[0.95rem] leading-relaxed text-ink-soft">{step.body}</p>
                 </li>
@@ -274,7 +274,7 @@ export default async function HomePage() {
 
         {/* Honest note before sharing */}
         <section id="privacy" className="mx-auto w-full max-w-6xl px-5 pb-20 lg:pb-28">
-          <div className="grid gap-8 rounded-[1.75rem] border border-line bg-white p-7 shadow-card sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-10">
+          <div className="grid gap-8 rounded-[1.75rem] border border-line bg-surface p-7 shadow-card sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-10">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-soft text-violet">
               <Icon name="shield" size={24} />
             </span>
@@ -299,16 +299,16 @@ export default async function HomePage() {
 
         {/* Closing CTA */}
         <section className="mx-auto w-full max-w-6xl px-5 pb-20">
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-7 py-12 text-white sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-7 py-12 text-on-ink sm:px-12 sm:py-16">
             <div aria-hidden="true" className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
             <div aria-hidden="true" className="absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-violet/30 blur-3xl" />
             <div className="relative max-w-2xl">
               <h2 className="font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.0] tracking-[-0.015em]">
                 Start the group.
                 <br />
-                <span className="text-leaf-bright italic">Let the link do the chasing.</span>
+                <span className="text-green-on-ink italic">Let the link do the chasing.</span>
               </h2>
-              <p className="mt-5 max-w-lg text-white/70">
+              <p className="mt-5 max-w-lg text-on-ink-soft">
                 Set up your first group in under a minute. Add members, log the first expense and share the link.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -317,7 +317,7 @@ export default async function HomePage() {
                   <Icon name="arrow-right" size={16} />
                 </Link>
                 {!user ? (
-                  <Link href="/signin" className="btn border border-white/20 bg-white/5 px-6 py-3 text-[0.95rem] text-white hover:bg-white/10">
+                  <Link href="/signin" className="btn border-on-ink/40 bg-on-ink/10 px-6 py-3 text-[0.95rem] text-on-ink hover:bg-on-ink/20">
                     I already have an account
                   </Link>
                 ) : null}

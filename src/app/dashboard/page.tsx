@@ -51,17 +51,17 @@ export default async function DashboardPage() {
             </div>
             <ol className="mx-auto mt-10 grid max-w-2xl gap-4 text-left text-sm text-ink-soft sm:grid-cols-3">
               <li className="rounded-2xl border border-line bg-paper/60 p-4">
-                <span className="font-mono text-xs font-semibold text-accent">01</span>
+                <span className="font-mono text-xs font-semibold text-accent-dark">01</span>
                 <p className="mt-1.5 font-semibold text-ink">Create the group</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">Name it and add members with their UPI IDs.</p>
               </li>
               <li className="rounded-2xl border border-line bg-paper/60 p-4">
-                <span className="font-mono text-xs font-semibold text-accent">02</span>
+                <span className="font-mono text-xs font-semibold text-accent-dark">02</span>
                 <p className="mt-1.5 font-semibold text-ink">Log expenses</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">Equally, exact amounts or by ratio.</p>
               </li>
               <li className="rounded-2xl border border-line bg-paper/60 p-4">
-                <span className="font-mono text-xs font-semibold text-accent">03</span>
+                <span className="font-mono text-xs font-semibold text-accent-dark">03</span>
                 <p className="mt-1.5 font-semibold text-ink">Share the link</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">Friends pay by UPI and you confirm.</p>
               </li>
@@ -79,7 +79,7 @@ export default async function DashboardPage() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-paper text-ink-soft">
                       <Icon name="users" size={19} />
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition group-hover:bg-ink group-hover:text-white">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition group-hover:bg-ink group-hover:text-on-ink">
                       <Icon name="arrow-right" size={16} />
                     </span>
                   </div>

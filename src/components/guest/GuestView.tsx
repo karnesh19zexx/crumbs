@@ -127,7 +127,7 @@ export function GuestView({ view }: { view: GroupView }) {
             <LogoMark size={34} />
             <span className="font-display text-2xl leading-none font-semibold tracking-tight">Crumbs</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-coin px-3 py-1 text-xs font-extrabold text-[#2b1b3d] shadow-chip">
+          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-coin px-3 py-1 text-xs font-extrabold text-on-light shadow-chip">
             <Icon name="users" size={12} />
             Guest view
           </span>
@@ -429,7 +429,7 @@ export function GuestView({ view }: { view: GroupView }) {
                   key={s.n}
                   className="rounded-[20px] border-2 border-ink bg-surface px-4 py-3.5 shadow-chip"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink bg-coin text-xs font-extrabold text-[#2b1b3d]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink bg-coin text-xs font-extrabold text-on-light">
                     {s.n}
                   </span>
                   <p className="mt-2.5 font-display text-base font-semibold text-ink">{s.title}</p>

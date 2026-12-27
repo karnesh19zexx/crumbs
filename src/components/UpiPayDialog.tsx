@@ -110,7 +110,7 @@ export function UpiPayDialog({
             <p className="amount shrink-0 pl-3 text-2xl text-owe">{formatInr(amountPaise)}</p>
           </div>
 
-          <div className="flex flex-col items-center rounded-[16px] border-2 border-ink bg-white p-5">
+          <div className="flex flex-col items-center rounded-[16px] border-2 border-ink bg-light-panel p-5 text-on-light">
             {qr ? (
               // The QR encodes the UPI link for this exact amount and payee.
               // eslint-disable-next-line @next/next/no-img-element
@@ -128,7 +128,7 @@ export function UpiPayDialog({
                 <div className="relative h-20 w-28" aria-hidden="true">
                   {/* The coin flies towards the phone while the QR code builds. */}
                   <motion.span
-                    className="absolute top-1/2 left-0 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-coin text-xs font-extrabold text-[#2b1b3d]"
+                    className="absolute top-1/2 left-0 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-coin text-xs font-extrabold text-on-light"
                     animate={{ x: [0, 58], opacity: [0, 1, 1, 0], rotate: [0, 180] }}
                     transition={{ duration: 0.6, repeat: Infinity, repeatDelay: 0.25, ease: 'easeIn' }}
                   >
@@ -141,7 +141,7 @@ export function UpiPayDialog({
                 <p className="mt-2 text-xs font-extrabold text-ink-soft">Sending dough…</p>
               </div>
             )}
-            <p className="mt-3 text-center text-xs font-semibold text-ink-soft">Scan with any UPI app</p>
+            <p className="mt-3 text-center text-xs font-semibold text-on-light-soft">Scan with any UPI app</p>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
