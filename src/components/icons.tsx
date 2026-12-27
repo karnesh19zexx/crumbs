@@ -145,13 +145,7 @@ export function Icon({
 
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true" className={className}>
-      <rect width="40" height="40" rx="12" fill="#a35a2a" />
-      <circle cx="15" cy="15.5" r="4.8" fill="#f8f2e8" />
-      <circle cx="25.5" cy="13.8" r="3.1" fill="#f8f2e8" fillOpacity=".85" />
-      <circle cx="23.2" cy="24" r="5" fill="#f8f2e8" />
-      <circle cx="13.4" cy="26.4" r="2.5" fill="#f8f2e8" fillOpacity=".78" />
-      <circle cx="29.8" cy="27.2" r="1.9" fill="#f8f2e8" fillOpacity=".65" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/logo.png" width={size} height={size} alt="" aria-hidden="true" className={className} />
   );
 }

@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   applicationName: 'Crumbs',
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Crumbs', statusBarStyle: 'default' },
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
 };
 
 export const viewport: Viewport = {
