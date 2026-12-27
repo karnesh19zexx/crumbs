@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
-/* The Cookie Bank: butter and plum themes, jam buttons, coin yellow. */
+/* Crumbs: Dark Chocolate theme — warm chocolate, honey amber and cream. */
 :root {
   color-scheme: light dark;
 
-  --c-bg: #fff4d6;
+  --c-bg: #fff8ec;
   --c-surface: #ffffff;
-  --c-ink: #2b1b3d;
-  --c-ink-soft: #58456f;
-  --c-muted: #6f5c86;
-  --c-line: #2b1b3d;
-  --c-primary: #ff6b4a;
-  --c-primary-hover: #ff8164;
-  --c-primary-ink: #b83a1e;
-  --c-primary-soft: #ffe3d8;
-  --c-on-primary: #2b1b3d;
+  --c-ink: #2b1a10;
+  --c-ink-soft: #5a4130;
+  --c-muted: #6f5845;
+  --c-line: #e8dac6;
+  --c-line-strong: #cdb497;
+  --c-primary: #ffb23f;
+  --c-primary-hover: #f5a62e;
+  --c-primary-ink: #8a4b00;
+  --c-primary-soft: #ffe9c4;
+  --c-on-primary: #2b1a10;
   --c-money: #0f7a4f;
   --c-money-soft: #dff4e9;
   --c-owe: #c22f4e;
@@ -23,52 +24,63 @@
   --c-coin-soft: #fff0bf;
   --c-amber: #8a5a00;
   --c-amber-soft: #ffefc2;
-  --c-violet: #6f4d9c;
-  --c-violet-soft: #efe6fb;
-  --c-paper-deep: #fbe7b8;
-  --c-on-dark: #fff4d6;
+  --c-caramel: #8a4f0e;
+  --c-caramel-soft: #fce9cd;
+  --c-paper-deep: #f5e7d2;
+  --c-on-dark: #fff4e0;
+
+  /* Soft shadows in place of the old hard offset shadows. */
+  --sh-card: 0 1px 2px rgb(43 26 16 / 0.06), 0 10px 24px -14px rgb(43 26 16 / 0.18);
+  --sh-lift: 0 2px 4px rgb(43 26 16 / 0.06), 0 18px 36px -18px rgb(43 26 16 / 0.24);
+  --sh-chip: 0 1px 2px rgb(43 26 16 / 0.08);
 
   /* Panels that use bg-ink flip colour with the theme, so their text and
      green headings need tokens that flip with them. */
-  --c-on-ink: #fff4d6;
-  --c-on-ink-soft: #eadfce;
-  --c-on-ink-muted: #cfc1b0;
-  --c-green-on-ink: #93e3c4;
+  --c-on-ink: #fff4e0;
+  --c-on-ink-soft: #e8d9c7;
+  --c-on-ink-muted: #c9b8a6;
+  --c-green-on-ink: #4ade9b;
 
   /* Panels that stay white/light in both themes (for example a QR card). */
   --c-light-panel: #ffffff;
-  --c-on-light: #2b1b3d;
-  --c-on-light-soft: #58456f;
+  --c-on-light: #2b1a10;
+  --c-on-light-soft: #5a4130;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --c-bg: #1e1430;
-    --c-surface: #2c1f45;
-    --c-ink: #fff4d6;
-    --c-ink-soft: #e6d8c4;
-    --c-muted: #bdaecf;
-    --c-line: #fff4d6;
-    --c-primary: #ff8266;
-    --c-primary-hover: #ff9a83;
-    --c-primary-ink: #ffc5b7;
-    --c-primary-soft: #4a2a45;
-    --c-on-primary: #2b1b3d;
+    --c-bg: #17110d;
+    --c-surface: #241b15;
+    --c-ink: #fff4e0;
+    --c-ink-soft: #decdbb;
+    --c-muted: #c9b8a6;
+    --c-line: #3a2d23;
+    --c-line-strong: #5f4a38;
+    --c-primary: #ffb23f;
+    --c-primary-hover: #ffc266;
+    --c-primary-ink: #ffd699;
+    --c-primary-soft: #3a2a16;
+    --c-on-primary: #17110d;
     --c-money: #4ade9b;
-    --c-money-soft: #23443f;
+    --c-money-soft: #1e3a2f;
     --c-owe: #ff8fa3;
-    --c-owe-soft: #4a2438;
+    --c-owe-soft: #3a1e27;
     --c-coin: #ffc93c;
-    --c-coin-soft: #45391f;
+    --c-coin-soft: #3a2e1a;
     --c-amber: #ffd166;
-    --c-amber-soft: #44381e;
-    --c-violet: #c4a8f5;
-    --c-violet-soft: #382a55;
-    --c-paper-deep: #271a3e;
-    --c-on-dark: #fff4d6;
-    --c-on-ink: #2b1b3d;
-    --c-on-ink-soft: #403055;
-    --c-on-ink-muted: #5b4872;
+    --c-amber-soft: #3a2e18;
+    --c-caramel: #f0b56b;
+    --c-caramel-soft: #3a2a1b;
+    --c-paper-deep: #2e241c;
+    --c-on-dark: #fff4e0;
+
+    --sh-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 28px -16px rgb(0 0 0 / 0.75);
+    --sh-lift: 0 2px 6px rgb(0 0 0 / 0.45), 0 20px 40px -18px rgb(0 0 0 / 0.85);
+    --sh-chip: 0 1px 2px rgb(0 0 0 / 0.4);
+
+    --c-on-ink: #2b1a10;
+    --c-on-ink-soft: #4a3526;
+    --c-on-ink-muted: #6b5442;
     --c-green-on-ink: #0f7a4f;
   }
 }
@@ -85,7 +97,7 @@
   --color-ink-soft: var(--c-ink-soft);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
-  --color-line-strong: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
   --color-accent: var(--c-primary);
   --color-accent-dark: var(--c-primary-ink);
   --color-accent-soft: var(--c-primary-soft);
@@ -100,8 +112,8 @@
   --color-owe-soft: var(--c-owe-soft);
   --color-coin: var(--c-coin);
   --color-coin-soft: var(--c-coin-soft);
-  --color-violet: var(--c-violet);
-  --color-violet-soft: var(--c-violet-soft);
+  --color-caramel: var(--c-caramel);
+  --color-caramel-soft: var(--c-caramel-soft);
   --color-danger: var(--c-owe);
   --color-danger-soft: var(--c-owe-soft);
   --color-amber: var(--c-amber);
@@ -116,9 +128,9 @@
 
   --radius-card: 20px;
 
-  --shadow-card: 4px 4px 0 0 var(--c-ink);
-  --shadow-lift: 6px 6px 0 0 var(--c-ink);
-  --shadow-chip: 3px 3px 0 0 var(--c-ink);
+  --shadow-card: var(--sh-card);
+  --shadow-lift: var(--sh-lift);
+  --shadow-chip: var(--sh-chip);
 
   --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade: fade 0.25s ease-out both;
@@ -153,7 +165,7 @@
   }
   ::selection {
     background: var(--c-coin);
-    color: #2b1b3d;
+    color: var(--c-on-light);
   }
   :focus-visible {
     outline: 3px solid var(--c-primary);
@@ -209,7 +221,7 @@
     @apply mb-1.5 block text-[11px] font-extrabold tracking-[0.08em] text-ink-soft uppercase;
   }
   .card {
-    @apply rounded-[20px] border-2 border-ink bg-surface shadow-card;
+    @apply rounded-[20px] border border-line bg-surface shadow-card;
   }
   .badge {
     @apply inline-flex items-center gap-1 rounded-full border border-ink/25 px-2.5 py-0.5 text-[11px] font-extrabold whitespace-nowrap;
@@ -248,7 +260,7 @@
     scrollbar-width: none;
   }
   .hard-shadow {
-    box-shadow: 4px 4px 0 0 var(--c-ink);
+    box-shadow: var(--sh-card);
   }
 }
 

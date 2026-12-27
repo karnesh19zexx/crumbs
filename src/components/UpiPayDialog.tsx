@@ -53,7 +53,7 @@ export function UpiPayDialog({
           errorCorrectionLevel: 'M',
           margin: 1,
           width: 420,
-          color: { dark: '#2b1b3d', light: '#ffffff' },
+          color: { dark: '#2B1A10', light: '#ffffff' },
         }),
       )
       .then((url) => {
@@ -103,7 +103,7 @@ export function UpiPayDialog({
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-[16px] border-2 border-ink bg-paper px-4 py-3">
+          <div className="flex items-center justify-between rounded-[16px] border border-line bg-paper px-4 py-3">
             <div className="min-w-0">
               <p className="eyebrow">Paying to</p>
               <p className="truncate font-extrabold text-ink">{payeeName}</p>
@@ -112,7 +112,7 @@ export function UpiPayDialog({
             <p className="amount shrink-0 pl-3 text-2xl text-owe">{formatInr(amountPaise)}</p>
           </div>
 
-          <div className="flex flex-col items-center rounded-[16px] border-2 border-ink bg-light-panel p-5 text-on-light">
+          <div className="flex flex-col items-center rounded-[16px] border border-line bg-light-panel p-5 text-on-light">
             {qr ? (
               // The QR encodes the UPI link for this exact amount and payee.
               // eslint-disable-next-line @next/next/no-img-element
@@ -154,7 +154,7 @@ export function UpiPayDialog({
             <CopyButton value={payeeUpiId} label="Copy UPI ID" copiedLabel="UPI ID copied" className="btn btn-ghost w-full" />
           </div>
 
-          <p className="flex gap-2 rounded-[14px] border-2 border-ink/20 bg-paper px-3.5 py-2.5 text-xs leading-relaxed font-medium text-ink-soft">
+          <p className="flex gap-2 rounded-[14px] border border-line bg-paper px-3.5 py-2.5 text-xs leading-relaxed font-medium text-ink-soft">
             <Icon name="info" size={15} className="mt-0.5 shrink-0" />
             Some UPI apps warn about links to personal UPI IDs. If the link does not open, use the QR code or copy the
             UPI ID and pay inside your app.

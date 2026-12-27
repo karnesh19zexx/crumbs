@@ -1,6 +1,6 @@
 const PALETTES = [
   'bg-[#e1f3eb] text-[#0b6b50]',
-  'bg-[#ebe9fd] text-[#4436b8]',
+  'bg-[#f7e7cc] text-[#8a4b00]',
   'bg-[#fdeade] text-[#a2541b]',
   'bg-[#e3eefb] text-[#21558c]',
   'bg-[#fce8ef] text-[#a0325a]',

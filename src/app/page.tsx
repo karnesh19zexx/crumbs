@@ -69,7 +69,7 @@ export default async function HomePage() {
     type: 'svg',
     margin: 1,
     width: 132,
-    color: { dark: '#2b1b3d', light: '#ffffff' },
+    color: { dark: '#2B1A10', light: '#ffffff' },
   }).catch(() => null);
 
   return (
@@ -77,7 +77,7 @@ export default async function HomePage() {
       {/* soft background wash */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem]">
         <div className="absolute -top-40 right-[-10rem] h-[36rem] w-[36rem] rounded-full bg-accent/12 blur-3xl" />
-        <div className="absolute top-10 left-[-12rem] h-[30rem] w-[30rem] rounded-full bg-violet/10 blur-3xl" />
+        <div className="absolute top-10 left-[-12rem] h-[30rem] w-[30rem] rounded-full bg-caramel/10 blur-3xl" />
       </div>
 
       <header className="sticky top-0 z-40 border-b border-transparent bg-paper/80 backdrop-blur-xl">
@@ -156,7 +156,7 @@ export default async function HomePage() {
 
           {/* Guest view mock */}
           <div className="relative mx-auto w-full max-w-md lg:mr-0">
-            <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/15 via-transparent to-violet/15 blur-2xl" />
+            <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/15 via-transparent to-caramel/15 blur-2xl" />
 
             <div className="animate-rise relative rounded-[1.75rem] border border-line bg-surface p-5 shadow-lift [animation-delay:120ms] sm:p-6">
               <div className="flex items-center justify-between gap-3">
@@ -194,7 +194,7 @@ export default async function HomePage() {
                 </li>
                 <li className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-soft text-[10px] font-bold text-violet">AS</span>
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-caramel-soft text-[10px] font-bold text-caramel">AS</span>
                     Asha paid for cab
                   </span>
                   <span className="amount text-ink-soft">₹620</span>
@@ -277,7 +277,7 @@ export default async function HomePage() {
         {/* Honest note before sharing */}
         <section id="privacy" className="mx-auto w-full max-w-6xl px-5 pb-20 lg:pb-28">
           <div className="grid gap-8 rounded-[1.75rem] border border-line bg-surface p-7 shadow-card sm:p-10 lg:grid-cols-[auto_1fr] lg:gap-10">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-soft text-violet">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-caramel-soft text-caramel">
               <Icon name="shield" size={24} />
             </span>
             <div>
@@ -303,7 +303,7 @@ export default async function HomePage() {
         <section className="mx-auto w-full max-w-6xl px-5 pb-20">
           <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-7 py-12 text-on-ink sm:px-12 sm:py-16">
             <div aria-hidden="true" className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
-            <div aria-hidden="true" className="absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-violet/30 blur-3xl" />
+            <div aria-hidden="true" className="absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-caramel/30 blur-3xl" />
             <div className="relative max-w-2xl">
               <h2 className="font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.0] tracking-[-0.015em]">
                 Start the group.

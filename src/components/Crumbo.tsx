@@ -173,7 +173,7 @@ export function Crumbo({
             <rect x="96" y="14" width="6" height="10" rx="2" fill="#4ADE9B" stroke={CHOCO} strokeWidth="2.5" transform="rotate(-24 96 14)" />
             <circle cx="120" cy="70" r="4" fill="#FF8FA3" stroke={CHOCO} strokeWidth="2.5" />
             <circle cx="14" cy="26" r="4.5" fill={COIN} stroke={CHOCO} strokeWidth="2.5" />
-            <rect x="8" y="92" width="6" height="9" rx="2" fill="#6B5BD2" stroke={CHOCO} strokeWidth="2.5" transform="rotate(22 8 92)" />
+            <rect x="8" y="92" width="6" height="9" rx="2" fill="#C98A3A" stroke={CHOCO} strokeWidth="2.5" transform="rotate(22 8 92)" />
           </>
         ) : null}
 

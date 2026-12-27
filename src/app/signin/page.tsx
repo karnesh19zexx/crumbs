@@ -34,7 +34,7 @@ export default async function SignInPage({
       {/* Brand panel */}
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-10 text-on-ink lg:flex xl:p-14">
         <div aria-hidden="true" className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-accent/30 blur-3xl" />
-        <div aria-hidden="true" className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet/30 blur-3xl" />
+        <div aria-hidden="true" className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-caramel/30 blur-3xl" />
         <Link href="/" className="relative flex items-center gap-3">
           <LogoMark size={36} />
           <span className="font-display text-2xl leading-none">Crumbs</span>

@@ -37,7 +37,7 @@ export function ShareCard({
     let cancelled = false;
     setQrData(null);
     import('qrcode')
-      .then((mod) => mod.default.toDataURL(link, { margin: 1, width: 480, color: { dark: '#2b1b3d', light: '#ffffff' } }))
+      .then((mod) => mod.default.toDataURL(link, { margin: 1, width: 480, color: { dark: '#2B1A10', light: '#ffffff' } }))
       .then((url) => {
         if (!cancelled) setQrData(url);
       })

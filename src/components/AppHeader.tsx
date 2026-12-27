@@ -33,7 +33,7 @@ export function AppHeader({ user, backHref }: { user: SessionUserView; backHref?
           </Link>
           {backHref ? (
             <>
-              <span className="text-line-strong sm:ml-1" aria-hidden="true">
+              <span className="text-muted sm:ml-1" aria-hidden="true">
                 /
               </span>
               <Link

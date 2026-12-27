@@ -20,7 +20,7 @@ export function BalancesCard({
 
   return (
     <section className="card" aria-labelledby="balances-title">
-      <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
+      <div className="border-b border-line px-5 py-4 sm:px-6">
         <h2 id="balances-title" className="card-title">
           Who pays whom
         </h2>
@@ -34,7 +34,7 @@ export function BalancesCard({
           <p className="mt-1 text-sm font-medium text-ink-soft">Every active member has a zero balance.</p>
         </div>
       ) : (
-        <ul className="divide-y-2 divide-ink/15">
+        <ul className="divide-y divide-line">
           {transfers.map((t) => {
             const from = byId.get(t.fromId);
             const to = byId.get(t.toId);
@@ -65,7 +65,7 @@ export function BalancesCard({
       )}
 
       {active.length > 0 ? (
-        <div className="border-t-2 border-ink px-5 py-4 sm:px-6">
+        <div className="border-t border-line px-5 py-4 sm:px-6">
           <p className="eyebrow mb-3">Member balances</p>
           <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
             {active.map((m) => {

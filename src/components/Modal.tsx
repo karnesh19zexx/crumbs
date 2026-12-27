@@ -41,15 +41,15 @@ export function Modal({
       <button
         type="button"
         aria-label="Close dialog"
-        className="animate-fade absolute inset-0 cursor-default bg-[#2b1b3d]/55 backdrop-blur-[3px]"
+        className="animate-fade absolute inset-0 cursor-default bg-[#17110d]/60 backdrop-blur-[3px]"
         onClick={onClose}
         tabIndex={-1}
       />
       <div
-        className={`animate-pop relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[20px] border-2 border-ink bg-surface shadow-lift sm:rounded-[20px] ${maxWidth}`}
+        className={`animate-pop relative flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-[20px] border border-line bg-surface shadow-lift sm:rounded-[20px] ${maxWidth}`}
         aria-labelledby={labelledBy}
       >
-        <div className="flex items-start justify-between gap-4 border-b-2 border-ink px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
           <div>
             <h2 id={labelledBy} className="font-display text-2xl leading-tight font-semibold text-ink">
               {title}

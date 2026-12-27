@@ -293,7 +293,7 @@ export function GuestView({ view }: { view: GroupView }) {
                 {/* Payments to make */}
                 {myTransfers.length > 0 ? (
                   <section className="card animate-rise [animation-delay:60ms]" aria-labelledby="pay-title">
-                    <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
+                    <div className="border-b border-line px-5 py-4 sm:px-6">
                       <h2 id="pay-title" className="card-title">
                         Pay your share
                       </h2>
@@ -301,7 +301,7 @@ export function GuestView({ view }: { view: GroupView }) {
                         Open your UPI app, pay the exact amount, then tap “I’ve paid”.
                       </p>
                     </div>
-                    <ul className="divide-y-2 divide-ink/15">
+                    <ul className="divide-y divide-line">
                       {myTransfers.map((t) => {
                         const to = membersById.get(t.toId);
                         const pending = pendingClaimFor(t);
@@ -348,7 +348,7 @@ export function GuestView({ view }: { view: GroupView }) {
                         {payError}
                       </p>
                     ) : null}
-                    <div className="border-t-2 border-ink px-5 py-3.5 sm:px-6">
+                    <div className="border-t border-line px-5 py-3.5 sm:px-6">
                       <p className="flex gap-2 text-xs leading-relaxed font-medium text-ink-soft">
                         <Icon name="shield" size={15} className="mt-0.5 shrink-0" />
                         Marking a payment does not move money or change balances. The organiser checks the bank and
@@ -361,7 +361,7 @@ export function GuestView({ view }: { view: GroupView }) {
                 {/* Incoming payments */}
                 {incomingTransfers.length > 0 ? (
                   <section className="card animate-rise [animation-delay:120ms]" aria-labelledby="incoming-title">
-                    <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
+                    <div className="border-b border-line px-5 py-4 sm:px-6">
                       <h2 id="incoming-title" className="card-title">
                         Payments coming to you
                       </h2>
@@ -369,7 +369,7 @@ export function GuestView({ view }: { view: GroupView }) {
                         They will pay you by UPI. No action needed from you.
                       </p>
                     </div>
-                    <ul className="divide-y-2 divide-ink/15">
+                    <ul className="divide-y divide-line">
                       {incomingTransfers.map((t) => {
                         const from = membersById.get(t.fromId);
                         return (
@@ -392,7 +392,7 @@ export function GuestView({ view }: { view: GroupView }) {
                 {/* My payment claims */}
                 {myClaims.length > 0 ? (
                   <section className="card animate-rise [animation-delay:90ms]" aria-labelledby="claims-title">
-                    <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
+                    <div className="border-b border-line px-5 py-4 sm:px-6">
                       <h2 id="claims-title" className="card-title">
                         Your payment history
                       </h2>
@@ -400,7 +400,7 @@ export function GuestView({ view }: { view: GroupView }) {
                         Only confirmed payments reduce what you owe.
                       </p>
                     </div>
-                    <ul className="divide-y-2 divide-ink/15">
+                    <ul className="divide-y divide-line">
                       {myClaims.map((s) => {
                         const to = membersById.get(s.toId);
                         return (
@@ -426,7 +426,7 @@ export function GuestView({ view }: { view: GroupView }) {
                       })}
                     </ul>
                     {myClaims.some((s) => s.status === 'rejected') ? (
-                      <div className="flex items-center gap-3 border-t-2 border-ink px-5 py-3.5 sm:px-6">
+                      <div className="flex items-center gap-3 border-t border-line px-5 py-3.5 sm:px-6">
                         <Crumbo mood="shocked" size={58} className="shrink-0" />
                         <div className="min-w-0 flex-1 text-left">
                           <p className="font-display text-base font-semibold">Hmm, that didn’t land.</p>
@@ -446,7 +446,7 @@ export function GuestView({ view }: { view: GroupView }) {
 
                 {/* All expenses */}
                 <section className="card animate-rise [animation-delay:180ms]" aria-labelledby="guest-expenses-title">
-                  <div className="border-b-2 border-ink px-5 py-4 sm:px-6">
+                  <div className="border-b border-line px-5 py-4 sm:px-6">
                     <h2 id="guest-expenses-title" className="card-title">
                       All expenses
                     </h2>
@@ -461,7 +461,7 @@ export function GuestView({ view }: { view: GroupView }) {
                       </p>
                     </div>
                   ) : (
-                    <ul className="divide-y-2 divide-ink/15">
+                    <ul className="divide-y divide-line">
                       {view.expenses.map((e) => {
                         const payer = membersById.get(e.payerId);
                         const myShare = me ? e.shares.find((s) => s.memberId === me.id) : undefined;
@@ -496,7 +496,7 @@ export function GuestView({ view }: { view: GroupView }) {
               ].map((s) => (
                 <div
                   key={s.n}
-                  className="rounded-[20px] border-2 border-ink bg-surface px-4 py-3.5 shadow-chip"
+                  className="rounded-[20px] border border-line bg-surface px-4 py-3.5 shadow-chip"
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink bg-coin text-xs font-extrabold text-on-light">
                     {s.n}
@@ -507,7 +507,7 @@ export function GuestView({ view }: { view: GroupView }) {
               ))}
             </section>
 
-            <div className="mt-5 rounded-[16px] border-2 border-ink/20 bg-surface/80 px-5 py-4 text-xs leading-relaxed font-medium text-ink-soft">
+            <div className="mt-5 rounded-[16px] border border-line bg-surface/80 px-5 py-4 text-xs leading-relaxed font-medium text-ink-soft">
               <p className="flex gap-2">
                 <Icon name="info" size={15} className="mt-0.5 shrink-0" />
                 Anyone with this link can view this group, including UPI IDs, and pick any name. Payments count only
@@ -538,7 +538,7 @@ export function GuestView({ view }: { view: GroupView }) {
               {leaveError}
             </p>
           ) : null}
-          <div className="flex flex-col-reverse gap-2 border-t-2 border-ink pt-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-line pt-4 sm:flex-row sm:justify-end">
             <button type="button" className="btn btn-ghost" onClick={() => setLeaveOpen(false)} disabled={leaveBusy}>
               Cancel
             </button>
@@ -581,7 +581,7 @@ function IdentityPicker({ members, onPick }: { members: MemberView[]; onPick: (i
         </p>
       </div>
       {members.length === 0 ? (
-        <div className="mt-5 flex flex-col items-center rounded-[16px] border-2 border-ink/20 bg-paper px-4 py-6 text-center">
+        <div className="mt-5 flex flex-col items-center rounded-[16px] border border-line bg-paper px-4 py-6 text-center">
           <Crumbo mood="sleepy" size={64} />
           <p className="mt-2 text-sm font-semibold text-ink">
             The organiser has not added any members yet. Check back soon.
@@ -594,7 +594,7 @@ function IdentityPicker({ members, onPick }: { members: MemberView[]; onPick: (i
               <button
                 type="button"
                 onClick={() => onPick(m.id)}
-                className="flex w-full items-center gap-3 rounded-[16px] border-2 border-ink bg-surface px-4 py-3 text-left shadow-chip transition duration-150 hover:-translate-y-0.5 hover:bg-coin-soft active:translate-y-[3px] active:shadow-none"
+                className="flex w-full items-center gap-3 rounded-[16px] border border-line bg-surface px-4 py-3 text-left shadow-chip transition duration-150 hover:-translate-y-0.5 hover:bg-coin-soft active:translate-y-[3px] active:shadow-none"
               >
                 <Avatar name={m.name} size="md" />
                 <span className="min-w-0 flex-1">
@@ -621,7 +621,7 @@ const CONFETTI = [
   { dx: -34, dy: 4, color: 'var(--c-money)', rotate: 70, round: false },
   { dx: 34, dy: -6, color: 'var(--c-coin)', rotate: -140, round: true },
   { dx: -14, dy: 26, color: 'var(--c-owe)', rotate: 40, round: false },
-  { dx: 18, dy: 28, color: 'var(--c-violet)', rotate: -60, round: false },
+  { dx: 18, dy: 28, color: 'var(--c-caramel)', rotate: -60, round: false },
   { dx: 0, dy: -40, color: 'var(--c-coin)', rotate: 160, round: true },
   { dx: -42, dy: -18, color: 'var(--c-primary)', rotate: 200, round: false },
 ];
