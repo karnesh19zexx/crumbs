@@ -4,6 +4,33 @@ Crumbs is a small web app to split expenses with friends, roommates, or trip gro
 
 I built the whole app: design, code, database, login, and hosting.
 
+Live app: https://crumbs-iota-ten.vercel.app
+
+---
+
+## Screenshots
+
+### Landing page — light and dark
+
+![Landing page, light mode](docs/screenshots/landing-light.png)
+![Landing page, dark mode](docs/screenshots/landing-dark.png)
+
+### Sign in — light and dark
+
+![Sign in, light mode](docs/screenshots/signin-light.png)
+![Sign in, dark mode](docs/screenshots/signin-dark.png)
+
+### Organiser dashboard — light and dark
+
+![Dashboard, light mode](docs/screenshots/dashboard-light.png)
+![Dashboard, dark mode](docs/screenshots/dashboard-dark.png)
+
+### Guest view — no account needed
+
+![Guest view, light mode: what you owe](docs/screenshots/guest-light.png)
+![Guest view, light mode: who pays whom and expenses](docs/screenshots/guest-light-2.png)
+![Guest view, dark mode](docs/screenshots/guest-dark.png)
+
 ---
 
 ## What I did and developed
